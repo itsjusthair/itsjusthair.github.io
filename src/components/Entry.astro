@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import type { PageName } from '../data/profile';
+import AttributionDemo from './AttributionDemo.astro';
+
+interface Props { entry: CollectionEntry<'entries'>; page: PageName }
+const { entry, page } = Astro.props;
+const { image, demo, advisor, engineering, ...base } = entry.data;
+const e = page === 'engineering' ? { ...base, ...engineering } : base;
+const picture = page === 'research' ? image : undefined;
+---
+
+<article>
+  <h3>{e.title}</h3>
+  {e.meta && <p class="meta">{e.meta}</p>}
+  {advisor && (
+    <p class="meta">Advisor: {advisor.href ? <a href={advisor.href} target="_blank" rel="noopener">{advisor.name}</a> : advisor.name}</p>
+  )}
+  {e.summary && <p class="text">{e.summary}</p>}
+  {e.role && <p class="text">{e.role}</p>}
+  {e.bullets && <ul class="bullets">{e.bullets.map((b) => <li>{b}</li>)}</ul>}
+  {e.links && (
+    <ul class="links">
+      {e.links.map((l) => {
+        const samePlace = l.href.endsWith('/') && l.href.startsWith('/');
+        return <li><a href={l.href} target={samePlace ? undefined : '_blank'} rel={samePlace ? undefined : 'noopener'} aria-label={`${l.label}: ${e.title}`}>{l.label}</a></li>;
+      })}
+    </ul>
+  )}
+  {demo === 'attribution' && <AttributionDemo />}
+  {picture && (
+    <figure>
+      <a href={picture.src.src} target="_blank" rel="noopener">
+        <Image src={picture.src} alt={picture.alt} widths={[700, 1400]} sizes="(max-width: 820px) 100vw, 696px" />
+      </a>
+      {picture.caption && <figcaption class="meta">{picture.caption}</figcaption>}
+    </figure>
+  )}
+</article>
+
+<style>
+  article + article { margin-top: 2.75rem; }
+  .text { margin-top: 0.6rem; }
+  .links { list-style: none; padding: 0; margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .links a { display: inline-block; padding: 0.25rem 0; font-weight: 500; }
+</style>

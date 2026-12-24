@@ -1,0 +1,23 @@
+---
+import Education from '../components/Education.astro';
+import Section from '../components/Section.astro';
+import Page from '../layouts/Page.astro';
+---
+
+<Page page="engineering" title="Ta Tuan Hai, AI engineer" description="Ta Tuan Hai builds LLM agents, speech and vision systems, from the data pipeline to fast serving.">
+  <Section title="About me" page="engineering">
+    <p>I build LLM agents, speech and vision systems, from the data pipeline through fine-tuning to fast serving.</p>
+  </Section>
+  <Section title="Experience" page="engineering" show="experience" />
+  <Section title="Projects" page="engineering" show="projects" />
+  <Section title="Skills" page="engineering">
+    <ul class="bullets">
+      <li><strong>Languages:</strong> Python, C/C++, Java, SQL</li>
+      <li><strong>Models:</strong> PyTorch, TensorFlow, Hugging Face, LangChain, LangGraph</li>
+      <li><strong>Serving and data:</strong> vLLM, TensorRT, NVIDIA Triton, Docker, FastAPI, PostgreSQL, Neo4j, OpenSearch, MinIO</li>
+    </ul>
+  </Section>
+  <Section title="Education and certification" page="engineering">
+    <Education><li>Neo4j Certified Professional, 2026</li></Education>
+  </Section>
+</Page>
