@@ -1,8 +1,11 @@
 // Your name, links and CVs. To add a photo, save a square one as src/assets/photo.jpg.
 export const profile = {
   name: 'Ta Tuan Hai',
-  role: 'AI Engineer',
-  place: 'Sun Asterisk, Hanoi',
+  // The two lines under your name on each page.
+  headline: {
+    research: ['B.Sc. Data Science and AI, HUST', 'AI Engineer at Sun Asterisk, Hanoi'],
+    engineering: ['AI Engineer', 'Sun Asterisk, Hanoi'],
+  },
   links: [
     { label: 'Email', href: 'mailto:tuanhai1304@gmail.com' },
     { label: 'GitHub', href: 'https://github.com/king17pvp' },

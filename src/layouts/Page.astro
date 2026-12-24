@@ -39,7 +39,7 @@ const tabs = [
         {photo && <Image class="photo" src={photo} alt={profile.name} width={528} height={528} fit="cover" loading="eager" />}
         <div>
           <h1>{profile.name}</h1>
-          <p class="role">{profile.role}<br />{profile.place}</p>
+          {profile.headline[page].map((line) => <p class="role">{line}</p>)}
         </div>
         <ul class="contact">
           {profile.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
@@ -59,11 +59,11 @@ const tabs = [
 <style>
   .skip { position: absolute; left: -99rem; background: #fff; padding: 0.75rem 1rem; z-index: 1; }
   .skip:focus { left: 1rem; top: 1rem; }
-  .page { max-width: 68.5rem; margin: 0 auto; padding: 4rem 2rem 2rem; display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); gap: 0 4.5rem; }
-  header { align-self: start; position: sticky; top: 4rem; }
+  .page { max-width: 68.5rem; margin: 0 auto; padding: 3rem 2rem 2rem; display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); gap: 0 4.5rem; }
+  header { align-self: start; position: sticky; top: 3rem; }
   .photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; margin-bottom: 1.25rem; }
   h1 { font-size: 1.875rem; letter-spacing: -0.03em; }
-  .role { color: var(--ink-2); margin-top: 0.35rem; line-height: 1.5; }
+  .role { color: var(--ink-2); margin-top: 0.35rem; line-height: 1.4; }
   .contact { list-style: none; padding: 0; margin-top: 1.25rem; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0.1rem 2rem; }
   .contact a { display: inline-block; padding: 0.3rem 0; }
   nav { display: flex; gap: 2rem; border-bottom: 1px solid var(--rule); margin-bottom: 2.25rem; }
