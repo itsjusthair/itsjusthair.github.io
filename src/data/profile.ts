@@ -1,0 +1,16 @@
+// Your name, links and CVs. To add a photo, save a square one as src/assets/photo.jpg.
+export const profile = {
+  name: 'Ta Tuan Hai',
+  role: 'AI Engineer',
+  place: 'Sun Asterisk, Hanoi',
+  links: [
+    { label: 'Email', href: 'mailto:tuanhai1304@gmail.com' },
+    { label: 'GitHub', href: 'https://github.com/king17pvp' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hai-ta/' },
+  ],
+  cv: {
+    research: '/files/ta-tuan-hai-cv-research.pdf',
+    engineering: '/files/ta-tuan-hai-cv-engineering.pdf',
+  },
+};
+export type PageName = keyof typeof profile.cv;

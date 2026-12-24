@@ -1,0 +1,60 @@
+---
+import { methods, words } from '../data/attribution';
+
+const style = (score: number, scores: number[]) => {
+  const strength = 10 + (Math.abs(score) / Math.max(...scores.map(Math.abs))) * 90;
+  const hue = score < 0 ? 'against' : 'towards';
+  return `background-color:color-mix(in oklab,var(--${hue}) ${strength.toFixed(1)}%,#fff);${strength > 60 ? 'color:#fff' : ''}`;
+};
+const label = (score: number) => (score < 0 ? '−' : '+') + Math.abs(score).toFixed(2);
+---
+
+<attribution-demo class="demo">
+  <div class="top">
+    <span>Why did the model call this review negative?</span>
+    <div class="switch" role="group" aria-label="Method" hidden>
+      {methods.map((m, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{m.name}</button>)}
+    </div>
+  </div>
+  <div aria-live="polite">
+    {methods.map((m, i) => (
+      <div data-panel hidden={i !== 0}>
+        <ol>
+          {words.map((word, w) => (
+            <li><b style={style(m.scores[w], m.scores)}>{word}</b><span>{label(m.scores[w])}</span></li>
+          ))}
+        </ol>
+        <p>{m.says}</p>
+      </div>
+    ))}
+  </div>
+  <p class="key">Blue pushed towards “negative”, amber against it.</p>
+</attribution-demo>
+
+<script>
+  class AttributionDemo extends HTMLElement {
+    connectedCallback() {
+      const buttons = [...this.querySelectorAll('button')];
+      const panels = [...this.querySelectorAll<HTMLElement>('[data-panel]')];
+      this.querySelector<HTMLElement>('.switch')!.hidden = false;
+      buttons.forEach((button, chosen) =>
+        button.addEventListener('click', () => {
+          buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === chosen)));
+          panels.forEach((p, i) => (p.hidden = i !== chosen));
+        }),
+      );
+    }
+  }
+  customElements.define('attribution-demo', AttributionDemo);
+</script>
+
+<style>
+  .demo { display: block; background: var(--wash); border-radius: 10px; padding: 1.25rem 1.4rem; margin-top: 1.4rem; font-size: 0.9375rem; }
+  .top { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; justify-content: space-between; align-items: center; }
+  button { font: inherit; color: var(--ink); background: none; border: 0; border-radius: 5px; padding: 0.4rem 0.75rem; min-height: 2.25rem; cursor: pointer; }
+  button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+  ol { list-style: none; padding: 0; margin: 1rem 0 0.8rem; display: flex; flex-wrap: wrap; gap: 0.5rem 0.3rem; text-align: center; }
+  b { display: block; font-weight: 500; font-size: 1.5rem; line-height: 1.3; padding: 0.1em 0.3em 0.15em; border-radius: 5px; }
+  li span { font-size: 0.8125rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .key { color: var(--ink-2); }
+</style>
