@@ -1,0 +1,30 @@
+---
+import Education from '../components/Education.astro';
+import Section from '../components/Section.astro';
+import Page from '../layouts/Page.astro';
+---
+
+<Page page="research" title="Ta Tuan Hai, research" description="Research by Ta Tuan Hai on explaining the predictions of language models, with work in speech synthesis and voice cloning.">
+  <Section title="About me" page="research">
+    <p>
+      I recently graduated in Data Science and AI from Hanoi University of Science and Technology, where I wrote my
+      thesis on explaining the predictions of language models. I am applying to Master’s programmes and research labs.
+      I am interested in:
+    </p>
+    <ul class="bullets">
+      <li><strong>Speech AI:</strong> speech synthesis and voice cloning, representation learning, spoken language models and speech recognition.</li>
+      <li><strong>Efficient and trustworthy deep learning:</strong> interpretability of neural models and efficient inference.</li>
+    </ul>
+  </Section>
+  <Section title="Thesis" page="research" show="thesis" />
+  <Section title="Projects" page="research" show="projects" />
+  <Section title="Experience" page="research" show="experience" />
+  <Section title="Education and awards" page="research">
+    <Education>
+      <li>Second Prize, Viettel AI Challenge 2024, NLP track</li>
+      <li>Second Prize, Hanoi Informatics Olympiad 2021</li>
+      <li>Bronze Medal, Northern Delta Informatics Olympiad 2020</li>
+      <li>IELTS 8.0</li>
+    </Education>
+  </Section>
+</Page>
