@@ -4,16 +4,23 @@ import Section from '../components/Section.astro';
 import Page from '../layouts/Page.astro';
 ---
 
-<Page page="research" title="Ta Tuan Hai, research" description="Research by Ta Tuan Hai on explaining the predictions of language models, with work in speech synthesis and voice cloning.">
+<Page page="research" title="Ta Tuan Hai, research" description="Ta Tuan Hai works on trustworthy, efficient speech models for tonal, low-resource languages, and on explaining the predictions of language models.">
   <Section title="About me" page="research">
     <p>
-      I wrote my thesis at Hanoi University of Science and Technology on explaining the predictions of language models.
-      At Viettel Telecom, I built a 6,000-hour Vietnamese speech corpus and compared four voice cloning models. I am
-      applying to Master’s programmes and research labs, and I am interested in:
+      I want speech technology to be reliable for people who speak Vietnamese and other tonal, low-resource languages,
+      and to run on cheap devices. A model can have a good overall score and still get a tone wrong, so that
+      <em lang="vi">ma</em> (ghost) comes out as <em lang="vi">má</em> (mother). I want to find out where these errors
+      come from, and how to stop them getting worse when a model is compressed.
     </p>
+    <p>
+      My thesis at Hanoi University of Science and Technology was about explaining the predictions of language models. I
+      would like to try similar methods on speech models: find the parts that matter most for tones and regional
+      accents, keep those intact, and compress the rest harder.
+    </p>
+    <p>I am applying to Master’s programmes and research labs, and I am interested in:</p>
     <ul class="bullets">
-      <li><strong>Speech AI:</strong> speech synthesis and voice cloning, representation learning, spoken language models and speech recognition.</li>
-      <li><strong>Efficient and trustworthy deep learning:</strong> interpretability and fast inference.</li>
+      <li><strong>Speech AI:</strong> speech recognition, speech synthesis and voice cloning.</li>
+      <li><strong>Efficient and trustworthy deep learning:</strong> interpretability, distillation, quantization and pruning.</li>
     </ul>
   </Section>
   <Section title="Thesis" page="research" show="thesis" />
@@ -28,3 +35,7 @@ import Page from '../layouts/Page.astro';
     </Education>
   </Section>
 </Page>
+
+<style>
+  p + p { margin-top: 0.75rem; }
+</style>
