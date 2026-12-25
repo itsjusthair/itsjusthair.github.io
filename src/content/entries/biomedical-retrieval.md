@@ -5,7 +5,7 @@ summary: We had DeepSeek write search queries from medical textbooks, then train
 role: I did the project planning, data generation and reranker training.
 links:
   - { label: Report, href: /files/biomedical-retrieval-report.pdf }
-  - { label: Code, href: https://github.com/king17pvp/biomed-ir-synthesis }
+  - { label: Code, href: https://github.com/itsjusthair/biomed-ir-synthesis }
 image:
   src: ../../assets/projects/retrieval-pipeline.png
   alt: "Four-stage pipeline: generate queries, train the bi-encoder, train the cross-encoder, then retrieve and rerank"
