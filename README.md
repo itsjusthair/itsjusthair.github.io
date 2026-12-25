@@ -1,4 +1,4 @@
-# king17pvp.github.io
+# itsjusthair.github.io
 
 My portfolio: research at `/`, engineering at `/engineering/`. Built with [Astro](https://astro.build).
 
