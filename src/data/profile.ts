@@ -5,8 +5,8 @@ export const profile = {
   headline: ['B.Sc. Data Science and AI, HUST', 'Junior AI Engineer at Sun Asterisk, Hanoi'],
   links: [
     { label: 'Email', href: 'mailto:tuanhai1304@gmail.com' },
-    { label: 'GitHub', href: 'https://github.com/king17pvp' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hai-ta/' },
+    { label: 'GitHub', href: 'https://github.com/itsjusthair' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ta-hai/' },
   ],
   cv: {
     research: '/files/ta-tuan-hai-cv-research.pdf',

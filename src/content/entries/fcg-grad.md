@@ -8,7 +8,7 @@ bullets:
   - Over 400 times faster than Discretized Integrated Gradients, at a cost comparable to standard Integrated Gradients.
 links:
   - { label: Read the thesis (PDF), href: /files/fcg-grad-thesis.pdf }
-  - { label: Code, href: https://github.com/king17pvp/fcg-grad }
+  - { label: Code, href: https://github.com/itsjusthair/fcg-grad }
 demo: attribution
 section: thesis
 pages: [research]
