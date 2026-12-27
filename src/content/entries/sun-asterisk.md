@@ -1,5 +1,5 @@
 ---
-title: AI Engineer, Sun Asterisk
+title: Junior AI Engineer, Sun Asterisk
 meta: Feb 2026 to present
 bullets:
   - Designed LangGraph agents for Text-to-SQL and document question answering, with query validation and self-correction.
