@@ -9,3 +9,5 @@ dist/
 # Original photos: contain GPS location. The cropped copy is src/assets/photo.jpg.
 /assets/
 /IMG_*
+docs/
+design/

@@ -39,7 +39,7 @@ const tabs = [
         {photo && <Image class="photo" src={photo} alt={profile.name} width={528} height={528} fit="cover" loading="eager" />}
         <div>
           <h1>{profile.name}</h1>
-          {profile.headline[page].map((line) => <p class="role">{line}</p>)}
+          {profile.headline.map((line) => <p class="role">{line}</p>)}
         </div>
         <ul class="contact">
           {profile.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
